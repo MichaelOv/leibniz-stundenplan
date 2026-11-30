@@ -58,7 +58,7 @@ Ist für einen Tag kein PDF abrufbar (Ferien, Wochenende, noch nicht hochgeladen
 
 ## Dashboard
 
-Erreichbar über GitHub Pages, lokal über `server.py` auf Port 8080.
+Erreichbar über GitHub Pages, lokal über `server.py` auf Port 8080. Lokal läuft es als OpenRC-Dienst `leibniz-dashboard`, das Init-Skript liegt unter `deploy/`.
 
 - **Drei Reiter:** der laufende Schultag, der Folgetag und die **Woche** (Standardansicht). Die Wochenansicht zeigt ab 720px ein Raster, auf dem Handy Tageskarten, beides aus demselben Markup.
 - **Jetzt, Pause und Schluss:** Die laufende Stunde wird hervorgehoben, dazu Restzeit sowie Beginn und Ende des Tages. Weicht das vom regulären Rahmen ab, steht es dabei ("Schluss 12:50, eine Stunde früher"). In der Pause steht dort "Pause bis 10:15, danach 3. Std Sport", und die kommende Stunde ist schwächer markiert als eine laufende.
@@ -145,43 +145,6 @@ gh workflow run update.yml --repo <github-username>/leibniz-stundenplan
 ```
 
 ---
-
-## Statistik (nur lokal)
-
-`scripts/statistik.py` wertet aus, wie oft welches Fach ausgefallen ist. Datenquelle ist die Git-Historie: Die Pipeline committet bei jedem Lauf den Stand von heute, morgen und der Woche, damit liegt die Vergangenheit vollständig im Repository. Für jeden Tag zählt der Stand aus dem spätesten Commit, in dem er vorkommt, also der endgültige.
-
-```bash
-python scripts/statistik.py                    # seit Schuljahresbeginn
-python scripts/statistik.py --seit 2026-09-02  # ab Datum
-python scripts/statistik.py --fach Mathe       # nur ein Fach
-python scripts/statistik.py --halbjahr 1       # nur das erste Schulhalbjahr
-python scripts/statistik.py --schuljahr 2025/26
-```
-
-Ausgewertet werden alle Schuljahre, die im Repo liegen, auch die mit der früheren Klasse: Die Plandateien tragen die Klasse im Namen (`today_6c.json`, später `today_7c.json`) und werden aus der Historie ermittelt statt fest verdrahtet. Die Aufzeichnung beginnt am 05.05.2026, frühere Tage gibt es nicht. Betrifft das den gewählten Zeitraum, sagt die Seite es.
-
-Ausgegeben wird je Fach die Zahl der Stunden, Ausfälle, Vertretungen und die Ausfallquote, darunter die einzelnen Vorkommnisse mit Datum, Stunde und Hinweis. Das Skript braucht das Git-Repo und läuft deshalb nur lokal, nicht in der Pipeline.
-
-### Statistik-Weboberfläche
-
-`stats_server.py` zeigt dieselbe Auswertung als Seite: Kennzahlen, Balken je Fach, Verlauf nach Kalenderwoche, Aufschlüsselung nach Schulstunde und Wochentag sowie eine Tabelle aller Vorkommnisse. Gefiltert wird in zwei Ebenen: oben das **Schuljahr**, darunter der **Zeitraum** (ganzes Schuljahr, 1. Halbjahr, 2. Halbjahr, laufender Monat). Angeboten werden nur Schuljahre, zu denen auswertbare Tage vorliegen. Unter `/daten.json` liegen dieselben Zahlen maschinenlesbar.
-
-Die Halbjahresgrenze ist der Tag der Zeugnisausgabe, nicht der 31.01.: Bis dahin läuft der Unterricht weiter und zählt zum ersten Halbjahr. Die Termine stehen in `HALBJAHR_ENDE` in `scripts/constants.py`, ohne Eintrag wird auf den 31.01. zurückgefallen.
-
-Läuft als OpenRC-Dienst auf Port 8081 und ist im Service-Portal des Hosts eingetragen:
-
-```bash
-rc-service leibniz-stats start
-rc-update add leibniz-stats default
-```
-
-Das lokale Dashboard selbst läuft ebenso als Dienst (`leibniz-dashboard`, Port 8080). Beide Init-Skripte liegen unter `deploy/`.
-
-Die Auswertung der Git-Historie dauert einige Sekunden und wird zwischengespeichert, solange sich der HEAD-Commit nicht ändert.
-
-**Datengrundlage:** Über den Kennzahlen steht, an wie vielen der erfassten Schultage überhaupt ein Vertretungsplan vorlag. Tage ohne Plan zeigen nur den regulären Stundenplan und zählen als ausfallfrei, obwohl das niemand geprüft hat. Die Quoten sind deshalb eine Untergrenze.
-
-**PDF-Export:** Der Knopf *Als PDF herunterladen* lässt Chromium dieselbe Seite drucken, die auch im Browser steht, es gibt also kein zweites Layout. Filterleiste und Knopf werden per `@media print` ausgeblendet, `print-color-adjust: exact` erhält die Balkenfarben. Erreichbar auch direkt unter `/statistik.pdf?sj=2026/27&t=hj1`.
 
 ## Welche Pläne wann geladen werden
 
