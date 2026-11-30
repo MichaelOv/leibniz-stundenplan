@@ -24,6 +24,17 @@ def load_json_datei(pfad):
     except (FileNotFoundError, json.JSONDecodeError, OSError):
         return {}
 
+def plan_behalten(out_file, datum):
+    """True, wenn out_file schon einen Plan fuer datum aus einem echten PDF hat.
+
+    Liefert ein Lauf kein gueltiges PDF (404, Upload der Schule noch
+    unvollstaendig, Datumspruefung schlaegt fehl), darf der bekannte Stand
+    nicht durch den regulaeren Plan ersetzt werden. Realfall 30.11.2026:
+    um 9 Uhr verschwanden so drei Vertretungen aus dem Dashboard.
+    """
+    alt = load_json_datei(DATA / out_file)
+    return alt.get("date") == datum and bool(alt.get("pdf_stand"))
+
 def letzte_stunde(d: date):
     """Hoechste Stundennummer, die an diesem Wochentag regulaer stattfindet."""
     if d.weekday() > 4:
@@ -257,6 +268,10 @@ if __name__ == "__main__":
     if rc1 == 0 and vtg_has_entries("latest_7c.json"):
         build_and_notify(today, "today_7c.json", "Heute", vtg_file="latest_7c.json",
                          notify=(ziel == today))
+    elif rc1 != 0 and plan_behalten("today_7c.json", today):
+        # Kein latest-Datei schreiben: build_week uebernimmt den Tag dann
+        # aus dem bisherigen week_7c.json.
+        print("Kein gueltiges PDF in diesem Lauf – behalte bisherigen Plan für heute.")
     else:
         print("Kein Vertretungsplan für heute – zeige regulären Plan.")
         if rc1 != 0:
@@ -268,6 +283,10 @@ if __name__ == "__main__":
     if rc2 == 0 and vtg_has_entries("latest_7c_tomorrow.json"):
         build_and_notify(tomorrow, "tomorrow_7c.json", "Morgen", vtg_file="latest_7c_tomorrow.json",
                          notify=(ziel == tomorrow))
+    elif rc2 != 0 and plan_behalten("tomorrow_7c.json", tomorrow):
+        # Kein latest-Datei schreiben: build_week uebernimmt den Tag dann
+        # aus dem bisherigen week_7c.json.
+        print("Kein gueltiges PDF in diesem Lauf – behalte bisherigen Plan für morgen.")
     else:
         print("Kein Vertretungsplan für morgen – zeige regulären Plan.")
         if rc2 != 0:

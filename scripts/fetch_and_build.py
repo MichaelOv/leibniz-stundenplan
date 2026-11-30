@@ -167,6 +167,12 @@ def check_pdf_header(pdf_bytes, target_date):
     with fitz.open(stream=pdf_bytes, filetype="pdf") as doc:
         text = "".join(page.get_text() for page in doc)
     date_ok = (pattern in text and day_name in text)
+    if not date_ok:
+        # Diagnose fuers Lauf-Log: welche Daten und Wochentage stehen im PDF?
+        daten = sorted(set(re.findall(r"\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?", text)))
+        tage = [t for t in DAYS_DE.values() if t in text]
+        print(f"Datumspruefung: gesucht '{pattern}' + '{day_name}', "
+              f"gefunden Daten {daten[:10]}, Wochentage {tage}")
     m = re.search(r'(\d{1,2}\.\d{1,2}\.\d{4})\s+(\d{1,2}:\d{2})', text)
     pdf_stand = None
     if m:

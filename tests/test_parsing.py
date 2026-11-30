@@ -985,3 +985,35 @@ class TestAbdeckung:
 
     def test_leerer_zeitraum(self, monkeypatch):
         assert self._abdeckung(monkeypatch, "2026-12-01", "2026-12-31") == (0, 0)
+
+
+class TestBekanntenPlanBehalten:
+    """Realfall 30.11.2026: Um 9 Uhr lud die Schule ein PDF hoch, das die
+    Datumspruefung nicht bestand. Die Pipeline ersetzte den heutigen Plan
+    durch den regulaeren, drei bekannte Vertretungen verschwanden."""
+
+    def _ra(self, tmp_path, monkeypatch, inhalt):
+        import json, importlib, run_all
+        importlib.reload(run_all)
+        monkeypatch.setattr(run_all, "DATA", tmp_path)
+        if inhalt is not None:
+            (tmp_path / "today_7c.json").write_text(json.dumps(inhalt), encoding="utf-8")
+        return run_all
+
+    def test_plan_aus_pdf_fuer_denselben_tag_bleibt(self, tmp_path, monkeypatch):
+        ra = self._ra(tmp_path, monkeypatch,
+                      {"date": "2026-11-30", "pdf_stand": "2026-11-30T07:51:00+01:00"})
+        assert ra.plan_behalten("today_7c.json", "2026-11-30")
+
+    def test_anderer_tag_wird_ersetzt(self, tmp_path, monkeypatch):
+        ra = self._ra(tmp_path, monkeypatch,
+                      {"date": "2026-11-27", "pdf_stand": "2026-11-27T09:44:00+01:00"})
+        assert not ra.plan_behalten("today_7c.json", "2026-11-30")
+
+    def test_regulaerer_plan_ohne_pdf_wird_ersetzt(self, tmp_path, monkeypatch):
+        ra = self._ra(tmp_path, monkeypatch, {"date": "2026-11-30", "pdf_stand": ""})
+        assert not ra.plan_behalten("today_7c.json", "2026-11-30")
+
+    def test_ohne_datei_wird_neu_gebaut(self, tmp_path, monkeypatch):
+        ra = self._ra(tmp_path, monkeypatch, None)
+        assert not ra.plan_behalten("today_7c.json", "2026-11-30")

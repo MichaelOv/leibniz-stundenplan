@@ -36,8 +36,8 @@
           "fach_kurz": "D",
           "lehrer": "GRU",
           "raum": "433",
-          "status": "normal",
-          "vertreter": "",
+          "status": "vertretung",
+          "vertreter": "ZIM",
           "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
@@ -48,9 +48,9 @@
           "fach_kurz": "D",
           "lehrer": "GRU",
           "raum": "433",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
+          "status": "vertretung",
+          "vertreter": "ZOV",
+          "hinweis": "D",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -72,17 +72,17 @@
           "fach_kurz": "E",
           "lehrer": "MOR",
           "raum": "433",
-          "status": "normal",
+          "status": "frei",
           "vertreter": "",
-          "hinweis": "",
+          "hinweis": "frei",
           "lehrer_name": "",
           "vertreter_name": ""
         }
       ],
-      "vtg_count": 0,
+      "vtg_count": 3,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": ""
+      "pdf_stand": "2026-11-30T07:51:00+01:00"
     },
     {
       "date": "2026-12-01",
