@@ -5,9 +5,3 @@ data/untis_last_modified.txt
 data/config.json
 __pycache__/
 *.pyc
-
-# Statistik: bewusst nur lokal, nicht im Repo
-/stats_server.py
-/scripts/statistik.py
-/tests/test_statistik.py
-/deploy/leibniz-stats.openrc
