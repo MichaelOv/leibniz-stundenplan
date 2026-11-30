@@ -39,10 +39,16 @@ def plandaten(heute: date, anzahl: int = TAGE_VORAUS) -> list[str]:
 
 def speichern(archiv: Path, plandatum: str, pdf: bytes, jetzt: datetime,
               pdf_stand: str | None, datum_ok: bool) -> Path | None:
-    """Legt das PDF ab, sofern genau dieser Inhalt fuer den Tag noch fehlt."""
+    """Legt das PDF ab, sofern genau dieser Inhalt fuer den Tag noch fehlt.
+
+    iServ liefert fuer noch nicht veroeffentlichte Tage oft kein 404, sondern
+    das PDF eines anderen Tages. Solche Kopien (Datumspruefung schlaegt fehl)
+    nur ablegen, wenn der Inhalt nirgends im Archiv liegt.
+    """
     sha = hashlib.sha256(pdf).hexdigest()
     ordner = archiv / plandatum
-    if ordner.is_dir() and any(p.stem.endswith("_" + sha[:8]) for p in ordner.glob("*.pdf")):
+    suche = ordner if datum_ok else archiv
+    if suche.is_dir() and any(suche.rglob(f"*_{sha[:8]}.pdf")):
         return None
     ordner.mkdir(parents=True, exist_ok=True)
     datei = ordner / f"{jetzt:%Y%m%d-%H%M%S}_{sha[:8]}.pdf"

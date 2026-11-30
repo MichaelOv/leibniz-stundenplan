@@ -39,3 +39,12 @@ class TestSpeichern:
         assert len(list((tmp_path / "2026-11-30").glob("*.pdf"))) == 2
         zeilen = list(csv.DictReader(open(tmp_path / "index.csv", encoding="utf-8")))
         assert [z["datum_ok"] for z in zeilen] == ["1", "0"]   # auch das kaputte PDF
+
+    def test_kopie_eines_anderen_tages_wird_nicht_doppelt_abgelegt(self, tmp_path):
+        # Realfall 30.11.: fuer 03.12. lieferte iServ das PDF vom 30.11.
+        speichern(tmp_path, "2026-11-30", b"%PDF-mo", JETZT, None, True)
+        assert speichern(tmp_path, "2026-12-03", b"%PDF-mo", JETZT, None, False) is None
+        assert not (tmp_path / "2026-12-03").exists()
+
+    def test_unbekanntes_pdf_mit_falschem_datum_wird_behalten(self, tmp_path):
+        assert speichern(tmp_path, "2026-11-30", b"%PDF-x", JETZT, None, False)
