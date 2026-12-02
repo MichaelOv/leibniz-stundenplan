@@ -294,7 +294,7 @@
       "vtg_count": 0,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-12-02T07:19:00+01:00"
+      "pdf_stand": "2026-12-02T10:20:00+01:00"
     },
     {
       "date": "2026-12-03",
@@ -448,9 +448,9 @@
           "fach_kurz": "PK",
           "lehrer": "BON",
           "raum": "433",
-          "status": "normal",
+          "status": "vertretung",
           "vertreter": "",
-          "hinweis": "",
+          "hinweis": "UB",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -515,13 +515,13 @@
           "vertreter_name": ""
         }
       ],
-      "vtg_count": 0,
-      "has_vertretungsplan": false,
+      "vtg_count": 1,
+      "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": ""
+      "pdf_stand": "2026-12-02T10:28:00+01:00"
     }
   ],
   "untis_schuljahr": "2026/27",
   "untis_stale": false,
-  "generated_at": "2026-12-02T09:00:27.267905+00:00"
+  "generated_at": "2026-12-02T10:00:30.121716+00:00"
 }
