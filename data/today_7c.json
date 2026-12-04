@@ -10,6 +10,18 @@
       "lehrer": "BON",
       "raum": "433",
       "status": "vertretung",
+      "vertreter": "GINS",
+      "hinweis": "UB",
+      "lehrer_name": "",
+      "vertreter_name": ""
+    },
+    {
+      "stunde": 1,
+      "fach": "Politik",
+      "fach_kurz": "PK",
+      "lehrer": "GINS",
+      "raum": "433",
+      "status": "vertretung",
       "vertreter": "",
       "hinweis": "UB",
       "lehrer_name": "",
@@ -76,9 +88,9 @@
       "vertreter_name": ""
     }
   ],
-  "vtg_count": 1,
-  "generated_at": "2026-12-04T06:30:26.481888+00:00",
-  "pdf_stand": "2026-12-03T07:45:00+01:00",
+  "vtg_count": 2,
+  "generated_at": "2026-12-04T06:35:20.161377+00:00",
+  "pdf_stand": "2026-12-04T07:33:00+01:00",
   "schulfrei": "",
   "untis_schuljahr": "2026/27",
   "untis_stale": false
