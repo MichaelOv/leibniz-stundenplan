@@ -1,9 +1,9 @@
 {
-  "week_start": "2026-11-30",
+  "week_start": "2026-12-07",
   "class": "07c",
   "days": [
     {
-      "date": "2026-11-30",
+      "date": "2026-12-07",
       "day": "Montag",
       "plan": [
         {
@@ -36,8 +36,8 @@
           "fach_kurz": "D",
           "lehrer": "GRU",
           "raum": "433",
-          "status": "vertretung",
-          "vertreter": "ZIM",
+          "status": "normal",
+          "vertreter": "",
           "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
@@ -48,9 +48,9 @@
           "fach_kurz": "D",
           "lehrer": "GRU",
           "raum": "433",
-          "status": "vertretung",
-          "vertreter": "ZOV",
-          "hinweis": "D",
+          "status": "normal",
+          "vertreter": "",
+          "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -72,20 +72,20 @@
           "fach_kurz": "E",
           "lehrer": "MOR",
           "raum": "433",
-          "status": "frei",
+          "status": "normal",
           "vertreter": "",
-          "hinweis": "frei",
+          "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
         }
       ],
-      "vtg_count": 3,
+      "vtg_count": 0,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-11-30T09:27:00+01:00"
+      "pdf_stand": "2026-12-03T12:12:00+01:00"
     },
     {
-      "date": "2026-12-01",
+      "date": "2026-12-08",
       "day": "Dienstag",
       "plan": [
         {
@@ -224,10 +224,10 @@
       "vtg_count": 0,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-12-01T07:33:00+01:00"
+      "pdf_stand": "2026-12-04T13:59:00+01:00"
     },
     {
-      "date": "2026-12-02",
+      "date": "2026-12-09",
       "day": "Mittwoch",
       "plan": [
         {
@@ -292,12 +292,12 @@
         }
       ],
       "vtg_count": 0,
-      "has_vertretungsplan": true,
+      "has_vertretungsplan": false,
       "schulfrei": "",
-      "pdf_stand": "2026-12-02T10:20:00+01:00"
+      "pdf_stand": ""
     },
     {
-      "date": "2026-12-03",
+      "date": "2026-12-10",
       "day": "Donnerstag",
       "plan": [
         {
@@ -402,8 +402,8 @@
           "fach_kurz": "KR",
           "lehrer": "VOS",
           "raum": "102",
-          "status": "vertretung",
-          "vertreter": "GRU",
+          "status": "normal",
+          "vertreter": "",
           "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
@@ -433,13 +433,13 @@
           "vertreter_name": ""
         }
       ],
-      "vtg_count": 1,
-      "has_vertretungsplan": true,
+      "vtg_count": 0,
+      "has_vertretungsplan": false,
       "schulfrei": "",
-      "pdf_stand": "2026-12-03T07:42:00+01:00"
+      "pdf_stand": ""
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-11",
       "day": "Freitag",
       "plan": [
         {
@@ -448,21 +448,9 @@
           "fach_kurz": "PK",
           "lehrer": "BON",
           "raum": "433",
-          "status": "vertretung",
-          "vertreter": "GINS",
-          "hinweis": "UB",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 1,
-          "fach": "Politik",
-          "fach_kurz": "PK",
-          "lehrer": "GINS",
-          "raum": "433",
-          "status": "vertretung",
+          "status": "normal",
           "vertreter": "",
-          "hinweis": "UB",
+          "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -527,13 +515,13 @@
           "vertreter_name": ""
         }
       ],
-      "vtg_count": 2,
-      "has_vertretungsplan": true,
+      "vtg_count": 0,
+      "has_vertretungsplan": false,
       "schulfrei": "",
-      "pdf_stand": "2026-12-04T07:35:00+01:00"
+      "pdf_stand": ""
     }
   ],
   "untis_schuljahr": "2026/27",
   "untis_stale": false,
-  "generated_at": "2026-12-04T12:00:30.043175+00:00"
+  "generated_at": "2026-12-04T14:00:39.867995+00:00"
 }
