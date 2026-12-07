@@ -224,7 +224,7 @@
       "vtg_count": 0,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-12-07T09:19:00+01:00"
+      "pdf_stand": "2026-12-07T13:59:00+01:00"
     },
     {
       "date": "2026-12-09",
@@ -294,7 +294,7 @@
       "vtg_count": 0,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-12-07T06:53:00+01:00"
+      "pdf_stand": "2026-12-07T14:00:00+01:00"
     },
     {
       "date": "2026-12-10",
@@ -523,5 +523,5 @@
   ],
   "untis_schuljahr": "2026/27",
   "untis_stale": false,
-  "generated_at": "2026-12-07T13:00:33.594515+00:00"
+  "generated_at": "2026-12-07T14:00:32.941615+00:00"
 }
