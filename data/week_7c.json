@@ -12,9 +12,9 @@
           "fach_kurz": "M",
           "lehrer": "MAT",
           "raum": "433",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
+          "status": "vertretung",
+          "vertreter": "BUT",
+          "hinweis": "M",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -24,8 +24,8 @@
           "fach_kurz": "M",
           "lehrer": "MAT",
           "raum": "433",
-          "status": "normal",
-          "vertreter": "",
+          "status": "vertretung",
+          "vertreter": "HOH",
           "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
@@ -56,13 +56,15 @@
         },
         {
           "stunde": 5,
-          "fach": "Erdkunde",
-          "fach_kurz": "EK",
-          "lehrer": "MAN",
+          "fach": "Englisch",
+          "fach_kurz": "E",
+          "lehrer": "MOR",
           "raum": "433",
-          "status": "normal",
+          "status": "vertretung",
           "vertreter": "",
-          "hinweis": "",
+          "hinweis": "verlegt von 6. Std.",
+          "fach_neu": "Englisch",
+          "fach_neu_kurz": "E",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -72,17 +74,17 @@
           "fach_kurz": "E",
           "lehrer": "MOR",
           "raum": "433",
-          "status": "normal",
+          "status": "frei",
           "vertreter": "",
-          "hinweis": "",
+          "hinweis": "frei, verlegt auf Mo. 14.12. 5. Std.",
           "lehrer_name": "",
           "vertreter_name": ""
         }
       ],
-      "vtg_count": 0,
+      "vtg_count": 4,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-12-11T06:53:00+01:00"
+      "pdf_stand": "2026-12-14T07:34:00+01:00"
     },
     {
       "date": "2026-12-15",
@@ -142,8 +144,8 @@
           "fach_kurz": "EK",
           "lehrer": "MAN",
           "raum": "433",
-          "status": "normal",
-          "vertreter": "",
+          "status": "vertretung",
+          "vertreter": "LUD",
           "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
@@ -221,10 +223,10 @@
           "vertreter_name": ""
         }
       ],
-      "vtg_count": 1,
+      "vtg_count": 2,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-12-10T15:01:00+01:00"
+      "pdf_stand": "2026-12-14T07:36:00+01:00"
     },
     {
       "date": "2026-12-16",
@@ -523,5 +525,5 @@
   ],
   "untis_schuljahr": "2026/27",
   "untis_stale": false,
-  "generated_at": "2026-12-14T06:35:22.805229+00:00"
+  "generated_at": "2026-12-14T06:40:29.789805+00:00"
 }
