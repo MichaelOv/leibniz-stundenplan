@@ -309,7 +309,9 @@ def build_plan(target_date=None, vtg_file="latest_7c.json"):
         deduped.append(e)
     plan = deduped
 
-    # "verlegt auf X. Std." – Zielstunde mit korrektem Fach/Lehrer aktualisieren
+    # "verlegt auf X. Std." am selben Tag: an der Zielstunde zeigen, welches
+    # Fach dorthin rueckt. Das verdraengte Fach samt Lehrkraft bleibt stehen,
+    # sonst waere nicht zu sehen, dass es ausfaellt.
     plan_by_stunde = {e["stunde"]: e for e in plan}
     for entry in plan:
         if entry["status"] != "frei":
@@ -320,11 +322,17 @@ def build_plan(target_date=None, vtg_file="latest_7c.json"):
         ziel = int(m.group(1))
         target = plan_by_stunde.get(ziel)
         if target and target["status"] == "vertretung" and target["vertreter"] == entry["lehrer"]:
-            target["fach"]      = entry["fach"]
-            target["fach_kurz"] = entry["fach_kurz"]
-            target["lehrer"]    = entry["lehrer"]
-            target["vertreter"] = ""
-            target["hinweis"]   = f"verlegt von {entry['stunde']}. Std."
+            if target["fach_kurz"] and target["fach_kurz"] != entry["fach_kurz"]:
+                target["fach_neu"]      = entry["fach"]
+                target["fach_neu_kurz"] = entry["fach_kurz"]
+            else:
+                # Kein anderes Fach bekannt, das hier verdraengt wurde
+                target["fach"]      = entry["fach"]
+                target["fach_kurz"] = entry["fach_kurz"]
+                target["lehrer"]    = entry["lehrer"]
+                target["vertreter"] = ""
+            # Fach nennen: die ntfy-Nachricht zeigt fach_neu nicht
+            target["hinweis"] = f"{entry['fach']} verlegt von {entry['stunde']}. Std."
 
     # Klassenleitungstag ersetzt den regulaeren Unterricht der betroffenen
     # Stunden: in diesen Stunden nur die Info-Zeile behalten, nicht zusaetzlich

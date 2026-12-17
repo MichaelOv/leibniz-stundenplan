@@ -417,6 +417,33 @@ class TestVorgezogeneStunde:
         assert eintrag["fach_kurz"] == "E"
         assert eintrag["vertreter"] == ""         # MOR vertritt nicht sich selbst
 
+    def test_verlegung_am_selben_tag_zeigt_das_verdraengte_fach(self, tmp_path, monkeypatch):
+        # Realfall 14.12.2026: Englisch rueckt von der 6. in die 5. Std.,
+        # dort faellt Erdkunde aus. Im Plan stand "Englisch -> Englisch".
+        import json, build_today
+        self._baue(tmp_path, monkeypatch, [])
+        daten = tmp_path / "data"
+        (daten / "untis_7c.json").write_text(json.dumps({
+            "valid_from": "2026-11-30", "schuljahr": "2026/27",
+            "5": {"Montag": [{"fach": "EK", "lehrer": "MAN", "raum": "433"}]},
+            "6": {"Montag": [{"fach": "E", "lehrer": "MOR", "raum": "433"}]},
+        }), encoding="utf-8")
+        (daten / "fach_mapping.json").write_text(
+            json.dumps({"E": "Englisch", "EK": "Erdkunde"}), encoding="utf-8")
+        (daten / "vtg.json").write_text(json.dumps({
+            "date": "2026-12-14", "class": "07c", "substitutions": [
+                {"klasse": "07c", "stunde": "5", "lehrer": "MAN", "vertreter": "MOR",
+                 "raum": "433", "fach": "E", "text": "statt Mo. 14.12. 6. Std."},
+                {"klasse": "07c", "stunde": "6", "lehrer": "MOR", "vertreter": "",
+                 "raum": "", "fach": "", "text": " frei, verlegt auf Mo. 14.12. 5. Std."},
+            ]}), encoding="utf-8")
+        plan = build_today.build_plan("2026-12-14", vtg_file="vtg.json")["plan"]
+        fuenfte, sechste = plan
+        assert (fuenfte["fach"], fuenfte["lehrer"]) == ("Erdkunde", "MAN")
+        assert (fuenfte["fach_neu"], fuenfte["vertreter"]) == ("Englisch", "MOR")
+        assert fuenfte["hinweis"] == "Englisch verlegt von 6. Std."
+        assert sechste["status"] == "frei"
+
     def test_ohne_erkennbares_fach_neutraler_platzhalter(self, tmp_path, monkeypatch):
         plan = self._baue(tmp_path, monkeypatch, [
             {"klasse": "07c", "stunde": "1", "lehrer": "XYZ", "vertreter": "",
