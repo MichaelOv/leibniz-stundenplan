@@ -1,9 +1,9 @@
 {
-  "week_start": "2026-12-14",
+  "week_start": "2026-12-21",
   "class": "07c",
   "days": [
     {
-      "date": "2026-12-14",
+      "date": "2026-12-21",
       "day": "Montag",
       "plan": [
         {
@@ -12,9 +12,9 @@
           "fach_kurz": "M",
           "lehrer": "MAT",
           "raum": "433",
-          "status": "vertretung",
-          "vertreter": "BUT",
-          "hinweis": "M",
+          "status": "frei",
+          "vertreter": "",
+          "hinweis": "frei",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -24,9 +24,9 @@
           "fach_kurz": "M",
           "lehrer": "MAT",
           "raum": "433",
-          "status": "vertretung",
-          "vertreter": "HOH",
-          "hinweis": "",
+          "status": "frei",
+          "vertreter": "",
+          "hinweis": "frei",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -56,15 +56,13 @@
         },
         {
           "stunde": 5,
-          "fach": "Englisch",
-          "fach_kurz": "E",
-          "lehrer": "MOR",
+          "fach": "Erdkunde",
+          "fach_kurz": "EK",
+          "lehrer": "MAN",
           "raum": "433",
-          "status": "vertretung",
+          "status": "normal",
           "vertreter": "",
-          "hinweis": "verlegt von 6. Std.",
-          "fach_neu": "Englisch",
-          "fach_neu_kurz": "E",
+          "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -74,20 +72,20 @@
           "fach_kurz": "E",
           "lehrer": "MOR",
           "raum": "433",
-          "status": "frei",
+          "status": "normal",
           "vertreter": "",
-          "hinweis": "frei, verlegt auf Mo. 14.12. 5. Std.",
+          "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
         }
       ],
-      "vtg_count": 4,
+      "vtg_count": 2,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-12-14T10:12:00+01:00"
+      "pdf_stand": "2026-12-18T12:48:00+01:00"
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-22",
       "day": "Dienstag",
       "plan": [
         {
@@ -144,9 +142,9 @@
           "fach_kurz": "EK",
           "lehrer": "MAN",
           "raum": "433",
-          "status": "vertretung",
-          "vertreter": "LUD",
-          "hinweis": "",
+          "status": "normal",
+          "vertreter": "",
+          "hinweis": "Proejkttag Klimaexpedition",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -180,8 +178,8 @@
           "fach_kurz": "KR",
           "lehrer": "VOS",
           "raum": "102",
-          "status": "vertretung",
-          "vertreter": "HIL",
+          "status": "normal",
+          "vertreter": "",
           "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
@@ -195,6 +193,18 @@
           "status": "normal",
           "vertreter": "",
           "hinweis": "",
+          "lehrer_name": "",
+          "vertreter_name": ""
+        },
+        {
+          "stunde": 4,
+          "fach": "Erdkunde",
+          "fach_kurz": "EK",
+          "lehrer": "MAN",
+          "raum": "433",
+          "status": "info",
+          "vertreter": "",
+          "hinweis": "Projekttag Klimaexpedition",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -216,314 +226,47 @@
           "fach_kurz": "CH",
           "lehrer": "WIN",
           "raum": "CH104",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        }
-      ],
-      "vtg_count": 2,
-      "has_vertretungsplan": true,
-      "schulfrei": "",
-      "pdf_stand": "2026-12-15T10:04:00+01:00"
-    },
-    {
-      "date": "2026-12-16",
-      "day": "Mittwoch",
-      "plan": [
-        {
-          "stunde": 2,
-          "fach": "Englisch",
-          "fach_kurz": "E",
-          "lehrer": "MOR",
-          "raum": "433",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 3,
-          "fach": "Sport",
-          "fach_kurz": "SP",
-          "lehrer": "MAT",
-          "raum": "SH2",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 4,
-          "fach": "Mathe",
-          "fach_kurz": "M",
-          "lehrer": "MAT",
-          "raum": "433",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 5,
-          "fach": "Kunst",
-          "fach_kurz": "KU",
-          "lehrer": "NYE",
-          "raum": "A2.03Ku",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 6,
-          "fach": "Kunst",
-          "fach_kurz": "KU",
-          "lehrer": "NYE",
-          "raum": "A2.03Ku",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        }
-      ],
-      "vtg_count": 0,
-      "has_vertretungsplan": true,
-      "schulfrei": "",
-      "pdf_stand": "2026-12-16T10:09:00+01:00"
-    },
-    {
-      "date": "2026-12-17",
-      "day": "Donnerstag",
-      "plan": [
-        {
-          "stunde": 1,
-          "fach": "Englisch",
-          "fach_kurz": "E",
-          "lehrer": "MOR",
-          "raum": "433",
-          "status": "frei",
-          "vertreter": "",
-          "hinweis": "Freisetzung 2 LIS 425",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 2,
-          "fach": "Englisch",
-          "fach_kurz": "E",
-          "lehrer": "MOR",
-          "raum": "433",
-          "status": "frei",
-          "vertreter": "",
-          "hinweis": "Freisetzung 2 LIS 425",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 3,
-          "fach": "Französisch",
-          "fach_kurz": "F7",
-          "lehrer": "BIL",
-          "raum": "433",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 3,
-          "fach": "Latein",
-          "fach_kurz": "L7",
-          "lehrer": "ZIM",
-          "raum": "102",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 4,
-          "fach": "Französisch",
-          "fach_kurz": "F7",
-          "lehrer": "BIL",
-          "raum": "433",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 4,
-          "fach": "Latein",
-          "fach_kurz": "L7",
-          "lehrer": "ZIM",
-          "raum": "102",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 5,
-          "fach": "Evangelische Rel.",
-          "fach_kurz": "ER",
-          "lehrer": "PER",
-          "raum": "433",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 5,
-          "fach": "Islamische Rel.",
-          "fach_kurz": "IR",
-          "lehrer": "AVS",
-          "raum": "434",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 5,
-          "fach": "Katholische Rel.",
-          "fach_kurz": "KR",
-          "lehrer": "VOS",
-          "raum": "102",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 5,
-          "fach": "Praktische Philosophie",
-          "fach_kurz": "PP",
-          "lehrer": "LUD",
-          "raum": "103",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 6,
-          "fach": "Deutsch",
-          "fach_kurz": "D",
-          "lehrer": "GRU",
-          "raum": "433",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        }
-      ],
-      "vtg_count": 2,
-      "has_vertretungsplan": true,
-      "schulfrei": "",
-      "pdf_stand": "2026-12-17T07:36:00+01:00"
-    },
-    {
-      "date": "2026-12-18",
-      "day": "Freitag",
-      "plan": [
-        {
-          "stunde": 1,
-          "fach": "Politik",
-          "fach_kurz": "PK",
-          "lehrer": "BON",
-          "raum": "433",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 2,
-          "fach": "Deutsch",
-          "fach_kurz": "D",
-          "lehrer": "GRU",
-          "raum": "433",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 3,
-          "fach": "Mathe",
-          "fach_kurz": "M",
-          "lehrer": "MAT",
-          "raum": "433",
-          "status": "vertretung",
-          "vertreter": "SHO",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 4,
-          "fach": "Chemie",
-          "fach_kurz": "CH",
-          "lehrer": "WIN",
-          "raum": "CH106",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
-        },
-        {
-          "stunde": 5,
-          "fach": "Sport",
-          "fach_kurz": "SP",
-          "lehrer": "MAT",
-          "raum": "SH1",
           "status": "frei",
           "vertreter": "",
           "hinweis": "frei",
           "lehrer_name": "",
           "vertreter_name": ""
-        },
-        {
-          "stunde": 6,
-          "fach": "Sport",
-          "fach_kurz": "SP",
-          "lehrer": "MAT",
-          "raum": "SH1",
-          "status": "normal",
-          "vertreter": "",
-          "hinweis": "",
-          "lehrer_name": "",
-          "vertreter_name": ""
         }
       ],
-      "vtg_count": 2,
+      "vtg_count": 1,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-12-18T08:02:00+01:00"
+      "pdf_stand": "2026-12-18T12:53:00+01:00"
+    },
+    {
+      "date": "2026-12-23",
+      "day": "Mittwoch",
+      "plan": [],
+      "vtg_count": 0,
+      "has_vertretungsplan": false,
+      "schulfrei": "Weihnachtsferien",
+      "pdf_stand": ""
+    },
+    {
+      "date": "2026-12-24",
+      "day": "Donnerstag",
+      "plan": [],
+      "vtg_count": 0,
+      "has_vertretungsplan": false,
+      "schulfrei": "Weihnachtsferien",
+      "pdf_stand": ""
+    },
+    {
+      "date": "2026-12-25",
+      "day": "Freitag",
+      "plan": [],
+      "vtg_count": 0,
+      "has_vertretungsplan": false,
+      "schulfrei": "Weihnachtsferien",
+      "pdf_stand": ""
     }
   ],
   "untis_schuljahr": "2026/27",
   "untis_stale": false,
-  "generated_at": "2026-12-18T12:00:28.410035+00:00"
+  "generated_at": "2026-12-18T13:00:36.817362+00:00"
 }
