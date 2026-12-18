@@ -475,8 +475,8 @@
           "lehrer": "MAT",
           "raum": "433",
           "status": "vertretung",
-          "vertreter": "BUT",
-          "hinweis": "M",
+          "vertreter": "SHO",
+          "hinweis": "",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -520,10 +520,10 @@
       "vtg_count": 2,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-12-17T16:02:00+01:00"
+      "pdf_stand": "2026-12-18T07:22:00+01:00"
     }
   ],
   "untis_schuljahr": "2026/27",
   "untis_stale": false,
-  "generated_at": "2026-12-18T06:20:23.592869+00:00"
+  "generated_at": "2026-12-18T06:25:31.289825+00:00"
 }
