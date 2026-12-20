@@ -57,7 +57,7 @@
       "fach_kurz": "EK",
       "lehrer": "MAN",
       "raum": "433",
-      "status": "normal",
+      "status": "info",
       "vertreter": "",
       "hinweis": "Proejkttag Klimaexpedition",
       "lehrer_name": "",
@@ -101,7 +101,7 @@
     }
   ],
   "vtg_count": 1,
-  "generated_at": "2026-12-20T20:32:26.427557+00:00",
+  "generated_at": "2026-12-20T20:46:56.471847+00:00",
   "pdf_stand": "2026-12-20T09:45:00+01:00",
   "schulfrei": "",
   "untis_schuljahr": "2026/27",

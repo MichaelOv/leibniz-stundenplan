@@ -142,7 +142,7 @@
           "fach_kurz": "EK",
           "lehrer": "MAN",
           "raum": "433",
-          "status": "normal",
+          "status": "info",
           "vertreter": "",
           "hinweis": "Proejkttag Klimaexpedition",
           "lehrer_name": "",
@@ -218,7 +218,43 @@
       "pdf_stand": ""
     }
   ],
+  "wahlgruppen": [
+    {
+      "id": "ER|IR|KR|PP",
+      "mitglieder": [
+        {
+          "kurz": "ER",
+          "fach": "Evangelische Rel."
+        },
+        {
+          "kurz": "IR",
+          "fach": "Islamische Rel."
+        },
+        {
+          "kurz": "KR",
+          "fach": "Katholische Rel."
+        },
+        {
+          "kurz": "PP",
+          "fach": "Praktische Philosophie"
+        }
+      ]
+    },
+    {
+      "id": "F7|L7",
+      "mitglieder": [
+        {
+          "kurz": "F7",
+          "fach": "Französisch"
+        },
+        {
+          "kurz": "L7",
+          "fach": "Latein"
+        }
+      ]
+    }
+  ],
   "untis_schuljahr": "2026/27",
   "untis_stale": false,
-  "generated_at": "2026-12-20T20:32:26.456225+00:00"
+  "generated_at": "2026-12-20T20:46:56.489965+00:00"
 }
