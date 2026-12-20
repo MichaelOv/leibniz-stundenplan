@@ -459,6 +459,37 @@
   let kurswahl = {};
   try { kurswahl = JSON.parse(localStorage.getItem('kurswahl') || '{}'); } catch(e) {}
 
+  // Der Untis-Stundenplan enthaelt immer die volle Woche. Ohne ihn fehlt
+  // eine Wahlgruppe, wenn ihre Stunden in der angezeigten Woche alle auf
+  // Ferien oder einen Projekttag fallen (z.B. Religion vor Weihnachten 2026).
+  let untisTage = null;
+  async function ladeUntisTage() {
+    if (untisTage) return untisTage;
+    try {
+      const [ru, rm] = await Promise.all([
+        fetch('data/untis_7c.json?t=' + Date.now()),
+        fetch('data/fach_mapping.json?t=' + Date.now())]);
+      if (!ru.ok) throw new Error('HTTP ' + ru.status);
+      const untis = await ru.json();
+      const namen = rm.ok ? await rm.json() : {};
+      const proTag = {};
+      Object.keys(untis).filter(k => /^\d+$/.test(k)).forEach(std => {
+        Object.entries(untis[std] || {}).forEach(([tag, stunden]) => {
+          (stunden || []).forEach(l => {
+            const kurz = String(l.fach || '').replace(/^\.+/, '');
+            if (!kurz || /^NK/i.test(kurz)) return;
+            (proTag[tag] = proTag[tag] || []).push(
+              { stunde: Number(std), fach_kurz: kurz, fach: namen[kurz] || kurz, status: 'normal' });
+          });
+        });
+      });
+      untisTage = Object.values(proTag).map(plan => ({ plan }));
+    } catch(e) {
+      return [];   // beim naechsten Laden erneut versuchen
+    }
+    return untisTage;
+  }
+
   function ermittleGruppen(days) {
     const eltern = {};
     const finde = x => eltern[x] === x ? x : (eltern[x] = finde(eltern[x]));
@@ -469,7 +500,7 @@
       tag.plan.forEach(p => {
         // Info-Zeilen (z.B. Klassenleitungstag) sind keine Wahlkurse
         if (p.status === 'info' || !p.fach_kurz) return;
-        fachNamen[p.fach_kurz] = p.fach;
+        if (!(p.fach_kurz in fachNamen)) fachNamen[p.fach_kurz] = p.fach;
         (proStunde[p.stunde] = proStunde[p.stunde] || []).push(p.fach_kurz);
       });
       Object.values(proStunde).forEach(liste => {
@@ -587,7 +618,7 @@
       const r = await fetch('data/' + files[currentDay] + '?t=' + Date.now());
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const d = await r.json();
-      if (currentDay === 'week') renderWeek(d); else render(d);
+      if (currentDay === 'week') renderWeek(d, await ladeUntisTage()); else render(d);
       renderStale(d);
       renderAlter(d);
     } catch(e) {
@@ -751,7 +782,7 @@
     }).join('');
   }
 
-  function renderWeek(w) {
+  function renderWeek(w, untis = []) {
     document.getElementById('dayView').style.display = 'none';
     document.getElementById('weekView').style.display = '';
     document.getElementById('nowBox').style.display = 'none';
@@ -762,7 +793,7 @@
 
     let days = w.days || [];
     // Wahlgruppen aus der vollstaendigen Woche ableiten (beste Datenbasis)
-    kursGruppen = ermittleGruppen(days);
+    kursGruppen = ermittleGruppen(days.concat(untis));
     zeichneKursPanel();
     days = days.map(t => {
       const plan = filtereKurse(t.plan);
