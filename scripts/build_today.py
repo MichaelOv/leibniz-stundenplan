@@ -13,6 +13,18 @@ def load_json(path):
     except FileNotFoundError:
         return {}
 
+# Auch mit Buchstabendreher, wie im PDF vom 22.12.2026 ("Proejkttag")
+PROJEKTTAG = re.compile(r"pro\w{2}kttag", re.I)
+
+
+def ganze_klasse(klasse: str) -> bool:
+    """Gilt ein Eintrag der ganzen Klasse ("07c") oder einer Kursgruppe ("07ac")?
+
+    Ohne Angabe zaehlt er als ganze Klasse, so wie bisher.
+    """
+    return len(re.sub(r"[^a-z]", "", klasse.lower())) <= 1
+
+
 def load_fach_map():
     return load_json(BASE / "data" / "fach_mapping.json")
 
@@ -165,11 +177,13 @@ def build_plan(target_date=None, vtg_file="latest_7c.json"):
             "raum": clean(s.get("raum", "")),
             "fach": clean(s.get("fach", "")),
             "text": clean(s.get("text", "")),
+            "klasse": clean(s.get("klasse", "")),
         })
 
     for ps in parsed_subs:
         lhr = ps["lhr"]
-        entry = {"lehrer": lhr, "vertreter": ps["vtg"], "raum": ps["raum"], "fach": ps["fach"], "text": ps["text"]}
+        entry = {"lehrer": lhr, "vertreter": ps["vtg"], "raum": ps["raum"], "fach": ps["fach"],
+                 "text": ps["text"], "klasse": ps["klasse"]}
         for stunde_nr in ps["stunden_list"]:
             h = str(stunde_nr)
             if lhr:
@@ -230,6 +244,16 @@ def build_plan(target_date=None, vtg_file="latest_7c.json"):
                     if raum_neu:
                         entry["raum"] = raum_neu
                     entry["hinweis"] = sub.get("text","")
+                    if PROJEKTTAG.search(text):
+                        # Projekttag in der eigenen Stunde: als Info fuehren,
+                        # damit der Hinweis auch im Wochenraster steht. Die
+                        # Stunde ersetzt er nur, wenn dort kein Parallelkurs
+                        # liegt; sonst betraefe er nur diesen einen Kurs.
+                        echte = [l for l in lessons
+                                 if not l["fach"].lstrip(".").upper().startswith("NK")]
+                        entry["status"] = "info"
+                        entry["_ganze_klasse"] = (ganze_klasse(sub.get("klasse", ""))
+                                                  and len(echte) == 1)
             plan.append(entry)
 
     # Nicht gematchte Vertretungen (z.B. Gruppen wie 06ac)
@@ -278,7 +302,8 @@ def build_plan(target_date=None, vtg_file="latest_7c.json"):
                     "lehrer": lhr, "raum": raum if raum else "\u2014",
                     "status": status,
                     "vertreter": vtg_anzeige,
-                    "hinweis": text or ("Entfall" if status == "frei" else "")
+                    "hinweis": text or ("Entfall" if status == "frei" else ""),
+                    "_ganze_klasse": ganze_klasse(ps["klasse"]),
                 }
                 # Gleiches Fach steht in dieser Stunde schon im Untis-Plan, nur
                 # mit anderer Lehrkraft (z.B. nach einem Planwechsel): das ist
@@ -288,7 +313,8 @@ def build_plan(target_date=None, vtg_file="latest_7c.json"):
                                 and p["fach_kurz"].upper() == fach.upper()), None)
                 if gleiche:
                     gleiche.update(status=status, vertreter=vtg_anzeige,
-                                   hinweis=extra["hinweis"])
+                                   hinweis=extra["hinweis"],
+                                   _ganze_klasse=extra["_ganze_klasse"])
                     if raum:
                         gleiche["raum"] = raum
                     continue
@@ -338,14 +364,19 @@ def build_plan(target_date=None, vtg_file="latest_7c.json"):
     # betroffenen Stunden: in diesen Stunden nur die Info-Zeile behalten, nicht
     # zusaetzlich die regulaeren Faecher anzeigen (sonst widerspruechlich).
     # Beim Projekttag steht das Wort nur im Hinweis, das Fach ist das der
-    # Lehrkraft ("Erdkunde", Hinweis "Projekttag Klimaexpedition").
+    # Lehrkraft ("Erdkunde", Hinweis "Projekttag Klimaexpedition"). Er
+    # ersetzt die Stunde nur, wenn er die ganze Klasse betrifft, nicht bei
+    # einer Kursgruppe wie "07ac".
     kl_stunden = {e["stunde"] for e in plan
                   if e["status"] == "info"
                   and ("klassenleitungstag" in e["fach"].lower()
-                       or "projekttag" in e["hinweis"].lower())}
+                       or (PROJEKTTAG.search(e["hinweis"])
+                           and e.get("_ganze_klasse", True)))}
     if kl_stunden:
         plan = [e for e in plan
                 if e["stunde"] not in kl_stunden or e["status"] == "info"]
+    for e in plan:
+        e.pop("_ganze_klasse", None)
 
     # Klarnamen der Lehrkraefte ergaenzen (Kuerzel bleibt erhalten)
     for e in plan:

@@ -16,7 +16,7 @@ import json, sys
 from pathlib import Path
 from datetime import datetime, date, timedelta, timezone
 
-from build_today import build_plan, load_json
+from build_today import build_plan, fach_name, load_fach_map, load_json, load_untis
 from constants import DAYS_DE
 
 BASE = Path(__file__).resolve().parents[1]
@@ -45,6 +45,45 @@ def vtg_file_by_date() -> dict:
         if d:
             mapping[d] = pfad.name
     return mapping
+
+
+def wahlgruppen(plaene: list[dict], fach_map: dict) -> list[dict]:
+    """Parallelkurse der Klasse als Gruppen, z.B. Latein/Franzoesisch.
+
+    Mehrere echte Faecher in derselben Stunde gehoeren zu einer Wahlgruppe,
+    ueber alle Stunden per Union-Find zusammengefasst. Grundlage ist der
+    Untis-Plan, nicht die angezeigte Woche: liegen alle Stunden einer Gruppe
+    auf Ferien oder einem Projekttag, fehlte sie sonst in der Kurswahl.
+    Die id entspricht der, unter der das Frontend die Auswahl speichert.
+    """
+    eltern = {}
+
+    def finde(x):
+        while eltern[x] != x:
+            eltern[x] = eltern[eltern[x]]
+            x = eltern[x]
+        return x
+
+    for plan in plaene:
+        for stunde, tage in plan.items():
+            if not str(stunde).isdigit():
+                continue
+            for lektionen in (tage or {}).values():
+                kuerzel = sorted({l["fach"].lstrip(".") for l in lektionen or []
+                                  if l.get("fach") and not l["fach"].lstrip(".").upper().startswith("NK")})
+                if len(kuerzel) < 2:
+                    continue
+                for k in kuerzel:
+                    eltern.setdefault(k, k)
+                for k in kuerzel[1:]:
+                    eltern[finde(k)] = finde(kuerzel[0])
+
+    gruppen = {}
+    for k in eltern:
+        gruppen.setdefault(finde(k), []).append(k)
+    return sorted(({"id": "|".join(sorted(m)),
+                    "mitglieder": [{"kurz": k, "fach": fach_name(k, fach_map)} for k in sorted(m)]}
+                   for m in gruppen.values()), key=lambda g: g["id"])
 
 
 def build_week(target_date: str | None = None, vorher_datei: str = "week_7c.json") -> dict:
@@ -89,10 +128,14 @@ def build_week(target_date: str | None = None, vorher_datei: str = "week_7c.json
             "pdf_stand": plan_data["pdf_stand"],
         })
 
+    # Je Tag der Untis-Plan, der an diesem Tag gilt (valid_from, Vorversion)
+    plaene = [load_untis((monday + timedelta(days=o)).isoformat())[0] for o in range(5)]
+
     return {
         "week_start": monday.isoformat(),
         "class": "07c",
         "days": days,
+        "wahlgruppen": wahlgruppen(plaene, load_fach_map()),
         "untis_schuljahr": untis_schuljahr,
         "untis_stale": untis_stale,
         "generated_at": datetime.now(timezone.utc).isoformat(),

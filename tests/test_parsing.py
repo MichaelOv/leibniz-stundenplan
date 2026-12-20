@@ -924,3 +924,118 @@ class TestBekanntenPlanBehalten:
     def test_ohne_datei_wird_neu_gebaut(self, tmp_path, monkeypatch):
         ra = self._ra(tmp_path, monkeypatch, None)
         assert not ra.plan_behalten("today_7c.json", "2026-11-30")
+
+
+class TestProjekttagNurFuerDieGanzeKlasse:
+    """Ein Projekttag ersetzt die Stunde nur, wenn er die ganze Klasse
+    betrifft. Basis ist der 22.12.2026 (Code-Review-Befunde vom 20.12.)."""
+
+    UNTIS = {
+        "valid_from": "2026-11-30", "schuljahr": "2026/27",
+        "3": {"Dienstag": [{"fach": "EK", "lehrer": "MAN", "raum": "433"}]},
+        "4": {"Dienstag": [{"fach": ".ER", "lehrer": "PER", "raum": "433"},
+                           {"fach": "KR", "lehrer": "VOS", "raum": "102"},
+                           {"fach": "PP", "lehrer": "LUD", "raum": "609"}]},
+    }
+
+    def _plan(self, tmp_path, monkeypatch, subs):
+        import json, build_today
+        daten = tmp_path / "data"
+        daten.mkdir()
+        (daten / "untis_7c.json").write_text(json.dumps(self.UNTIS), encoding="utf-8")
+        (daten / "fach_mapping.json").write_text(json.dumps(
+            {"EK": "Erdkunde", "ER": "Evangelische Rel.", "KR": "Katholische Rel.",
+             "PP": "Praktische Philosophie"}), encoding="utf-8")
+        for name in ("lehrer_fach.json", "lehrer_namen.json"):
+            (daten / name).write_text("{}", encoding="utf-8")
+        (daten / "vtg.json").write_text(json.dumps(
+            {"date": "2026-12-22", "class": "07c", "substitutions": subs}), encoding="utf-8")
+        monkeypatch.setattr(build_today, "BASE", tmp_path)
+        return build_today.build_plan("2026-12-22", vtg_file="vtg.json")["plan"]
+
+    @staticmethod
+    def _stunde(plan, n):
+        return sorted((p["fach"], p["status"]) for p in plan if p["stunde"] == n)
+
+    def test_kursgruppe_ersetzt_die_stunde_nicht(self, tmp_path, monkeypatch):
+        # Projekttag nur fuer die Religionsgruppe 07ac: die anderen Kurse
+        # der Stunde finden statt und muessen stehen bleiben.
+        plan = self._plan(tmp_path, monkeypatch, [
+            {"klasse": "07ac", "stunde": "4", "lehrer": "HIL", "vertreter": "",
+             "raum": "102", "fach": "KR", "text": "Projekttag Krippenspiel"}])
+        assert ("Evangelische Rel.", "normal") in self._stunde(plan, 4)
+        assert ("Praktische Philosophie", "normal") in self._stunde(plan, 4)
+
+    def test_ganze_klasse_ersetzt_die_stunde(self, tmp_path, monkeypatch):
+        plan = self._plan(tmp_path, monkeypatch, [
+            {"klasse": "07c", "stunde": "4", "lehrer": "MAN", "vertreter": "",
+             "raum": "433", "fach": "EK", "text": "Projekttag Klimaexpedition"}])
+        assert self._stunde(plan, 4) == [("Erdkunde", "info")]
+
+    def test_projekttag_in_eigener_stunde_wird_info(self, tmp_path, monkeypatch):
+        # 3. Std.: MAN vertritt sich selbst, im PDF mit Buchstabendreher.
+        # Bisher blieb die Stunde "normal" und der Hinweis fehlte im Raster.
+        plan = self._plan(tmp_path, monkeypatch, [
+            {"klasse": "07c", "stunde": "3", "lehrer": "MAN", "vertreter": "MAN",
+             "raum": "433", "fach": "EK", "text": "Proejkttag Klimaexpedition"}])
+        dritte = [p for p in plan if p["stunde"] == 3]
+        assert [(p["fach"], p["status"], p["hinweis"]) for p in dritte] == [
+            ("Erdkunde", "info", "Proejkttag Klimaexpedition")]
+        assert not any("_ganze_klasse" in p for p in plan)
+
+    def test_projekttag_eines_parallelkurses_laesst_die_anderen_stehen(self, tmp_path, monkeypatch):
+        plan = self._plan(tmp_path, monkeypatch, [
+            {"klasse": "07c", "stunde": "4", "lehrer": "VOS", "vertreter": "VOS",
+             "raum": "102", "fach": "KR", "text": "Projekttag Krippenspiel"}])
+        assert self._stunde(plan, 4) == [("Evangelische Rel.", "normal"),
+                                         ("Katholische Rel.", "info"),
+                                         ("Praktische Philosophie", "normal")]
+
+
+class TestWahlgruppen:
+    """Die Kurswahl im Frontend bekommt ihre Gruppen aus week_7c.json."""
+
+    FACH = {"F7": "Französisch", "L7": "Latein", "ER": "Evangelische Rel.",
+            "IR": "Islamische Rel.", "KR": "Katholische Rel.", "PP": "Praktische Philosophie"}
+
+    def test_gruppen_ueber_alle_stunden(self):
+        from build_week import wahlgruppen
+        plan = {
+            "valid_from": "2026-11-30",
+            "1": {"Dienstag": [{"fach": ".F7"}, {"fach": "L7"}]},
+            "4": {"Dienstag": [{"fach": ".ER"}, {"fach": "IR"}]},
+            "5": {"Donnerstag": [{"fach": "KR"}, {"fach": "PP"}, {"fach": "IR"}]},
+            "6": {"Montag": [{"fach": "E"}], "Freitag": [{"fach": "NK-IF"}, {"fach": "SP"}]},
+        }
+        g = wahlgruppen([plan], self.FACH)
+        # Die ids muessen denen gleichen, unter denen das Frontend speichert
+        assert [x["id"] for x in g] == ["ER|IR|KR|PP", "F7|L7"]
+        assert g[1]["mitglieder"] == [{"kurz": "F7", "fach": "Französisch"},
+                                      {"kurz": "L7", "fach": "Latein"}]
+
+    def _woche(self, tmp_path, monkeypatch, untis, prev):
+        import json, build_today, build_week
+        daten = tmp_path / "data"
+        daten.mkdir()
+        (daten / "untis_7c.json").write_text(json.dumps(untis), encoding="utf-8")
+        (daten / "untis_7c_prev.json").write_text(json.dumps(prev), encoding="utf-8")
+        (daten / "fach_mapping.json").write_text(json.dumps(self.FACH), encoding="utf-8")
+        for name in ("lehrer_fach.json", "lehrer_namen.json", "schulfrei.json"):
+            (daten / name).write_text("{}", encoding="utf-8")
+        monkeypatch.setattr(build_today, "BASE", tmp_path)
+        monkeypatch.setattr(build_week, "DATA", daten)
+        return build_week.build_week("2026-12-21", vorher_datei="__keine__.json")
+
+    def test_nimmt_den_an_dem_tag_gueltigen_plan(self, tmp_path, monkeypatch):
+        # Der neue Plan gilt erst ab Januar und hat andere Gruppen. Fuer die
+        # Woche davor zaehlt die Vorversion, sonst passt die gespeicherte
+        # Kurswahl nicht mehr.
+        neu = {"valid_from": "2027-01-04", "schuljahr": "2026/27",
+               "4": {"Dienstag": [{"fach": "ER", "lehrer": "PER", "raum": "1"},
+                                  {"fach": "PP", "lehrer": "LUD", "raum": "2"}]}}
+        alt = {"valid_from": "2026-11-30", "schuljahr": "2026/27",
+               "4": {"Dienstag": [{"fach": "ER", "lehrer": "PER", "raum": "1"},
+                                  {"fach": "KR", "lehrer": "VOS", "raum": "2"},
+                                  {"fach": "PP", "lehrer": "LUD", "raum": "3"}]}}
+        woche = self._woche(tmp_path, monkeypatch, neu, alt)
+        assert [g["id"] for g in woche["wahlgruppen"]] == ["ER|KR|PP"]
