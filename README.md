@@ -38,7 +38,10 @@ Schulen veröffentlichen den Stundenplan für die nächste Woche manchmal schon 
 Untis stellt Doppelstunden als zusammengefasste Tabellenzelle dar. `parse_untis.py` erkennt das und trägt die Stunde in beiden Slots ein. Das ist fehleranfällig, deshalb prüft `tests/test_parsing.py` das komplette Wochenraster gegen einen echten, gespeicherten Untis-Export.
 
 **Verschobene und vorgezogene Stunden**
-Steht im Vertretungsplan "frei; verlegt auf X. Std.", wird die Zielstunde mit Fach und Lehrkraft der verschobenen Stunde aktualisiert. Umgekehrt nennen Hinweise wie "E statt Do. 10.9. 1. Std." das Fach einer vorgezogenen Stunde, auch wenn an dem Tag regulär gar kein Unterricht wäre.
+Steht im Vertretungsplan "frei; verlegt auf X. Std." und liegt die Zielstunde am selben Tag, zeigt die Zielstunde das verdrängte Fach durchgestrichen und das hereinkommende als neues Fach, mit dem Hinweis "Englisch verlegt von 6. Std.". So bleibt sichtbar, welches Fach dafür ausfällt (14.12.2026: ~~Erdkunde~~ → Englisch). Nur wenn kein anderes Fach verdrängt wird, übernimmt die Zielstunde Fach und Lehrkraft der verschobenen Stunde. Hinweise wie "E statt Do. 10.9. 1. Std." nennen das Fach einer vorgezogenen Stunde, auch wenn an dem Tag regulär gar kein Unterricht wäre.
+
+**Klassenleitungstag und Projekttag**
+Beide ersetzen den regulären Unterricht der betroffenen Stunden. Das PDF meldet sie als Info-Zeile, die regulären Fächer derselben Stunde aber nicht als Ausfall. In diesen Stunden bleibt deshalb nur die Info-Zeile stehen, sonst stünden zwei Dinge gleichzeitig im Plan. Den Klassenleitungstag erkennt `build_today.py` am Fach, den Projekttag am Wort "Projekttag" im Hinweis (das Fach ist dort das der Lehrkraft).
 
 **Unterrichtsfreie Tage (`data/schulfrei.json`)**
 Ferien, Feiertage, Studientage oder Ausflüge des Kollegiums stehen in keinem Vertretungsplan. Ohne Eintrag würde das Dashboard einen vollen Schultag anzeigen. Der Schlüssel ist ein einzelner Tag oder ein Zeitraum (`von..bis`, beide Grenzen zählen mit):
@@ -63,7 +66,8 @@ Erreichbar über GitHub Pages, lokal über `server.py` auf Port 8080. Lokal läu
 - **Drei Reiter:** der laufende Schultag, der Folgetag und die **Woche** (Standardansicht). Die Wochenansicht zeigt ab 720px ein Raster, auf dem Handy Tageskarten, beides aus demselben Markup.
 - **Jetzt, Pause und Schluss:** Die laufende Stunde wird hervorgehoben, dazu Restzeit sowie Beginn und Ende des Tages. Weicht das vom regulären Rahmen ab, steht es dabei ("Schluss 12:50, eine Stunde früher"). In der Pause steht dort "Pause bis 10:15, danach 3. Std Sport", und die kommende Stunde ist schwächer markiert als eine laufende.
 - **Fachfarben:** exakt die Farben aus dem Untis-Export der Schule. Im dunklen Design abgedunkelt, damit die Vollton-Farben nicht blenden.
-- **Kurswahl:** Der Untis-Plan listet alle Parallelkurse der Klasse (Latein/Französisch, die Religionen). Über den Knopf *Kurse* lässt sich auswählen, welche belegt sind. Die Auswahl wird im Browser gespeichert und gilt nur auf dem jeweiligen Gerät, die Push-Nachrichten bleiben ungefiltert.
+- **Kurswahl:** Der Untis-Plan listet alle Parallelkurse der Klasse (Latein/Französisch, die Religionen). Über den Knopf *Kurse* lässt sich auswählen, welche belegt sind. Die Auswahl wird im Browser gespeichert und gilt nur auf dem jeweiligen Gerät, die Push-Nachrichten bleiben ungefiltert. Die Wahlgruppen leitet das Frontend aus der angezeigten Woche und aus `data/untis_7c.json` ab: Fallen alle Stunden einer Gruppe in der Woche auf Ferien oder einen Projekttag, fehlte sie sonst im Auswahlfeld.
+- **Info-Karten:** Klassenleitungstag und Projekttag stehen im Wochenraster in Fachfarbe mit dem Hinweis darunter. Grau ohne Füllung sind nur ausfallende Stunden.
 - **PWA:** Die Seite ist aufs Handy installierbar und offline nutzbar. Plandaten werden dabei immer zuerst aus dem Netz geladen, der Cache dient nur als Rückfallebene, damit nie ein veralteter Plan angezeigt wird.
 
 Barrierefreiheit: getestet gegen WCAG 2.2 AA (axe-core ohne Befund), Tastaturbedienung der Reiter nach WAI-ARIA-Pattern.
