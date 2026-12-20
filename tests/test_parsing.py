@@ -444,6 +444,37 @@ class TestVorgezogeneStunde:
         assert fuenfte["hinweis"] == "Englisch verlegt von 6. Std."
         assert sechste["status"] == "frei"
 
+    def test_projekttag_ersetzt_den_regulaeren_unterricht(self, tmp_path, monkeypatch):
+        # Realfall 22.12.2026: MAN macht in der 3. und 4. Std. einen Projekttag.
+        # In der 4. stuenden sonst die Religionskurse, die das PDF nicht als
+        # Ausfall meldet. Beides gleichzeitig kann nicht stattfinden.
+        import json, build_today
+        self._baue(tmp_path, monkeypatch, [])
+        daten = tmp_path / "data"
+        (daten / "untis_7c.json").write_text(json.dumps({
+            "valid_from": "2026-11-30", "schuljahr": "2026/27",
+            "3": {"Dienstag": [{"fach": "EK", "lehrer": "MAN", "raum": "433"}]},
+            "4": {"Dienstag": [{"fach": ".ER", "lehrer": "PER", "raum": "433"},
+                               {"fach": "PP", "lehrer": "LUD", "raum": "609"}]},
+            "5": {"Dienstag": [{"fach": "PK", "lehrer": "BON", "raum": "433"}]},
+        }), encoding="utf-8")
+        (daten / "fach_mapping.json").write_text(json.dumps(
+            {"EK": "Erdkunde", "ER": "Evangelische Rel.",
+             "PP": "Praktische Philosophie", "PK": "Politik"}), encoding="utf-8")
+        (daten / "vtg.json").write_text(json.dumps({
+            "date": "2026-12-22", "class": "07c", "substitutions": [
+                {"klasse": "07c", "stunde": "3", "lehrer": "MAN", "vertreter": "MAN",
+                 "raum": "433", "fach": "EK", "text": "Proejkttag Klimaexpedition"},
+                {"klasse": "07c", "stunde": "4", "lehrer": "MAN", "vertreter": "",
+                 "raum": "433", "fach": "EK", "text": "Projekttag Klimaexpedition"},
+            ]}), encoding="utf-8")
+        plan = build_today.build_plan("2026-12-22", vtg_file="vtg.json")["plan"]
+        vierte = [p for p in plan if p["stunde"] == 4]
+        assert [(p["fach"], p["status"]) for p in vierte] == [("Erdkunde", "info")]
+        # Die anderen Stunden bleiben unberuehrt
+        assert [p["fach"] for p in plan if p["stunde"] == 3] == ["Erdkunde"]
+        assert [p["fach"] for p in plan if p["stunde"] == 5] == ["Politik"]
+
     def test_ohne_erkennbares_fach_neutraler_platzhalter(self, tmp_path, monkeypatch):
         plan = self._baue(tmp_path, monkeypatch, [
             {"klasse": "07c", "stunde": "1", "lehrer": "XYZ", "vertreter": "",

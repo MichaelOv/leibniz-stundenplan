@@ -334,11 +334,15 @@ def build_plan(target_date=None, vtg_file="latest_7c.json"):
             # Fach nennen: die ntfy-Nachricht zeigt fach_neu nicht
             target["hinweis"] = f"{entry['fach']} verlegt von {entry['stunde']}. Std."
 
-    # Klassenleitungstag ersetzt den regulaeren Unterricht der betroffenen
-    # Stunden: in diesen Stunden nur die Info-Zeile behalten, nicht zusaetzlich
-    # die regulaeren Faecher anzeigen (sonst widerspruechlich).
+    # Klassenleitungstag und Projekttag ersetzen den regulaeren Unterricht der
+    # betroffenen Stunden: in diesen Stunden nur die Info-Zeile behalten, nicht
+    # zusaetzlich die regulaeren Faecher anzeigen (sonst widerspruechlich).
+    # Beim Projekttag steht das Wort nur im Hinweis, das Fach ist das der
+    # Lehrkraft ("Erdkunde", Hinweis "Projekttag Klimaexpedition").
     kl_stunden = {e["stunde"] for e in plan
-                  if e["status"] == "info" and "klassenleitungstag" in e["fach"].lower()}
+                  if e["status"] == "info"
+                  and ("klassenleitungstag" in e["fach"].lower()
+                       or "projekttag" in e["hinweis"].lower())}
     if kl_stunden:
         plan = [e for e in plan
                 if e["stunde"] not in kl_stunden or e["status"] == "info"]
