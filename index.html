@@ -132,10 +132,12 @@
     .wk-lesson .fach{font-weight:700;display:block}
     .wk-lesson .meta{color:#000;font-size:.72rem;display:block}
     .wk-lesson.is-frei{background:transparent;border-left-color:var(--color-frei);color:var(--color-text-muted)}
-    .wk-lesson.is-frei .meta,.wk-lesson.is-info .meta{color:var(--color-text-muted)}
+    .wk-lesson.is-frei .meta{color:var(--color-text-muted)}
     .wk-lesson.is-frei .fach{text-decoration:line-through}
     .wk-lesson.is-vertretung{border-left-color:var(--color-warning)}
-    .wk-lesson.is-info{background:transparent;border-left-color:var(--color-text-muted);color:var(--color-text-muted)}
+    /* Info-Karten (Klassenleitungstag, Projekttag) sind Unterricht, der
+       stattfindet: Fachfarbe wie regulaer, nur der Hinweis kommt dazu. */
+    .wk-lesson .hinweis{font-size:.72rem;font-style:italic;display:block}
     .wk-lesson.is-now{outline:2px solid var(--color-primary);outline-offset:1px}
     .wk-lesson.is-next{outline:2px dashed var(--color-text-muted);outline-offset:1px}
 
@@ -148,10 +150,8 @@
       color:#fff;
     }
     [data-theme="dark"] .wk-lesson .meta{color:#fff}
-    [data-theme="dark"] .wk-lesson.is-frei,
-    [data-theme="dark"] .wk-lesson.is-info{background:transparent;color:var(--color-text-muted)}
-    [data-theme="dark"] .wk-lesson.is-frei .meta,
-    [data-theme="dark"] .wk-lesson.is-info .meta{color:var(--color-text-muted)}
+    [data-theme="dark"] .wk-lesson.is-frei{background:transparent;color:var(--color-text-muted)}
+    [data-theme="dark"] .wk-lesson.is-frei .meta{color:var(--color-text-muted)}
     [data-theme="dark"] .fach-dot{border-color:rgba(255,255,255,.3)}
 
     @media(max-width:719px){
@@ -833,7 +833,10 @@
           const meta = [wer, p.raum].filter(Boolean).join(' · ');
           return '<div class="' + cls + '" style="--fach-color:' + farbeVon(p.fach_neu ? p.fach_neu_kurz : p.fach_kurz) + '">'
                + '<span class="fach">' + esc(fach) + '</span>'
-               + '<span class="meta">' + esc(meta) + '</span></div>';
+               + '<span class="meta">' + esc(meta) + '</span>'
+               + (p.status === 'info' && p.hinweis
+                  ? '<span class="hinweis">' + esc(p.hinweis) + '</span>' : '')
+               + '</div>';
         }).join('');
         html += '<div class="wk-cell" style="grid-row:' + (s+1) + ';grid-column:' + col + '">'
               + '<div class="cell-std"><b>' + s + '<span class="sr-only">. Stunde</span></b>'
