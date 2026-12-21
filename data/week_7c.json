@@ -141,10 +141,10 @@
           "fach": "Erdkunde",
           "fach_kurz": "EK",
           "lehrer": "MAN",
-          "raum": "433",
+          "raum": "A1.05Ek",
           "status": "info",
           "vertreter": "",
-          "hinweis": "Proejkttag Klimaexpedition",
+          "hinweis": "Projekttag Klimaexpidition",
           "lehrer_name": "",
           "vertreter_name": ""
         },
@@ -153,7 +153,7 @@
           "fach": "Erdkunde",
           "fach_kurz": "EK",
           "lehrer": "MAN",
-          "raum": "433",
+          "raum": "A1.05Ek",
           "status": "info",
           "vertreter": "",
           "hinweis": "Projekttag Klimaexpedition",
@@ -188,7 +188,7 @@
       "vtg_count": 1,
       "has_vertretungsplan": true,
       "schulfrei": "",
-      "pdf_stand": "2026-12-21T10:35:00+01:00"
+      "pdf_stand": "2026-12-21T11:11:00+01:00"
     },
     {
       "date": "2026-12-23",
@@ -256,5 +256,5 @@
   ],
   "untis_schuljahr": "2026/27",
   "untis_stale": false,
-  "generated_at": "2026-12-21T10:00:50.161010+00:00"
+  "generated_at": "2026-12-21T11:00:47.884715+00:00"
 }
